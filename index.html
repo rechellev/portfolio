@@ -1436,6 +1436,14 @@ body{background:radial-gradient(1100px 760px at 85% 8%,rgba(216,27,106,.22),tran
 
 .crs.wide{position:relative!important}
 .crs.wide::after{left:auto!important;top:auto!important;right:-30px!important;bottom:-70px!important;inset:auto -30px -70px auto!important;width:240px!important;height:auto!important;display:block!important}
+
+/* bright pink highlight tiles */
+.pk,.glass.pk:not(.hchip):not(.tgrp):not(.csin):not(.g),.bfres div.pk,.ctot>div.pk{position:relative;overflow:hidden;background:linear-gradient(135deg,#ff3d8b,#d81b6a)!important;border-color:transparent!important;box-shadow:0 30px 60px -30px rgba(255,61,139,.6)!important}
+.pk b,.pk b.grad{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+.pk span{color:rgba(255,255,255,.9)!important}
+.pk::after{content:"";position:absolute;right:-24px;bottom:-40px;width:150px;aspect-ratio:456/435;background:#fff;opacity:.14;-webkit-mask:var(--fm) center/contain no-repeat;mask:var(--fm) center/contain no-repeat;transform:rotate(-18deg);pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);display:block!important}
+.pk:hover::after{transform:rotate(12deg) scale(1.06)}
+.pk>*{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -1478,7 +1486,7 @@ body{background:radial-gradient(1100px 760px at 85% 8%,rgba(216,27,106,.22),tran
   <div class="wrap sgrid4">
     <div class="sx glass"><b data-n="5" data-f="x">5x</b><span>OTT's Instagram in one year, 4K to 20K</span></div>
     <div class="sx glass"><b data-n="2000000" data-f="m">2M+</b><span>views in OTT's peak months on Instagram</span></div>
-    <div class="sx glass"><b data-n="20" data-f="i+">20+</b><span>sold-out events across the brands I've worked with</span></div>
+    <div class="sx glass pk"><b data-n="20" data-f="i+">20+</b><span>sold-out events across the brands I've worked with</span></div>
     <div class="sx glass"><b data-n="10" data-f="i+">10+</b><span>combined years in brand, marketing and events</span></div>
   </div>
 </section>
@@ -1531,7 +1539,7 @@ body{background:radial-gradient(1100px 760px at 85% 8%,rgba(216,27,106,.22),tran
     <div class="bfc rv" id="blendfest">
       <div class="bfchead"><div><span class="eyebrow"><i></i>Case study</span><h3>BlendFest 2026, start to finish</h3></div><p>OTT's first festival-scale event: a coffee and R&amp;B day festival presented by Hennessy at The Bridge Yard in Oakland, headlined by DJ Jae Murphy. I was VIP &amp; Guest Experience Lead on a core team of five.</p></div>
       <div class="bfchips"><span>Aug 15, 2026</span><span>The Bridge Yard, Oakland</span><span>Presented by Hennessy</span><span>8 vendor partners</span><span>5 leads, ~70 crew, vendors + artists</span></div>
-      <div class="bfres bftop"><div><b>2,000+</b><span>attendees, including same-day tickets</span></div><div><b>1M+</b><span>views from creator content</span></div><div><b>500K+</b><span>impressions from the Belvedere activation</span></div><div><b>2M</b><span>social impressions</span></div></div>
+      <div class="bfres bftop"><div class="pk"><b>2,000+</b><span>attendees, including same-day tickets</span></div><div><b>1M+</b><span>views from creator content</span></div><div><b>500K+</b><span>impressions from the Belvedere activation</span></div><div><b>2M</b><span>social impressions</span></div></div>
       <details class="bfmore"><summary><span>See how we ran it</span><em>Team, planning, guest flow, show day and debrief</em><i aria-hidden="true">+</i></summary>
       <div class="bfstep"><b>01</b><h4>The team</h4></div>
       <div class="bflanes"><div class="bfl glass"><b>Event operations</b><span>Venue, vendors, door and site safety</span></div><div class="bfl glass"><b>Talent + stage</b><span>Main stage, green room, performers</span></div><div class="bfl glass mine"><em>My lane</em><b>VIP + guest experience</b><span>VIP lounge, hosted bar, brand activations and content capture</span></div><div class="bfl glass"><b>AV + technical</b><span>Production, audio and stage technicals</span></div><div class="bfl glass"><b>Programming + lounge</b><span>Blend Sessions stage and lounge flow</span></div></div>
@@ -1565,7 +1573,7 @@ body{background:radial-gradient(1100px 760px at 85% 8%,rgba(216,27,106,.22),tran
 <section class="band" id="flyers">
   <div class="wrap">
     <div class="head rv"><div><span class="eyebrow"><i></i>Campaigns that sell tickets</span><h2 class="grad" style="margin-top:14px">Marketing</h2></div><p>Every flyer here launched a ticketed event.</p></div>
-    <div class="ctot rv"><div><b class="grad" data-n="10000" data-f="kp">10K+</b><span>RSVPs in 2026, before same-day door sales</span></div><div><b class="grad">108%</b><span>fill rate at The Blend LA; most Blend dates over 100%</span></div><div><b class="grad">100%</b><span>of capacity at the Yacht Party, Gala, Endless Summer, Brunch &amp; Build and Make Em Dance</span></div></div>
+    <div class="ctot rv"><div><b class="grad" data-n="10000" data-f="kp">10K+</b><span>RSVPs in 2026, before same-day door sales</span></div><div class="pk"><b class="grad">108%</b><span>fill rate at The Blend LA; most Blend dates over 100%</span></div><div><b class="grad">100%</b><span>of capacity at the Yacht Party, Gala, Endless Summer, Brunch &amp; Build and Make Em Dance</span></div></div>
 <div class="tahoe glass rv" id="tahoe" data-list="shots/camp/tahoe26_rivian.jpg,shots/camp/tahoe26_riv1.jpg,shots/camp/tahoe26_riv2.jpg,shots/camp/tahoe26_hunny.jpg,shots/camp/tahoe26_itin.jpg,shots/camp/tahoe26_square.jpg,shots/camp/tahoe26_gldn.jpg,shots/camp/tahoe26_signup.jpg,shots/camp/tahoe26_panels.jpg,shots/camp/tahoe_lineup.jpg,shots/fly/tahoe.jpg,shots/camp/tahoe26_night1.jpg,shots/camp/tahoe26_night2.jpg">
       <div class="tahtop"><div><span class="eyebrow"><i></i>Featured campaign, with Red Bull and Rivian</span><h3>OTT Tahoe Ski Weekend</h3><p>Before I joined, the Tahoe trip drew fewer than 60 people. I rebuilt it as a full weekend with a partner behind every day, set in a Pixar-style 3D world. In 2026 it brought 300+ people to South Lake Tahoe, and local news named it the best thing to do in Tahoe that weekend.</p></div><button class="btn csbtn" data-cs="tahoe">Read the case study</button></div>
       <button class="tpano" data-i="0" aria-label="Open the Tahoe 2026 campaign"><span class="tpin"><img src="shots/camp/tahoe26_pano.jpg" alt="Tahoe 2026 panoramic campaign banner" loading="lazy"><img src="shots/camp/tahoe26_pano.jpg" alt="" loading="lazy" aria-hidden="true"></span></button>
