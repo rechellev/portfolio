@@ -1387,6 +1387,18 @@ body{background:radial-gradient(1100px 760px at 85% 8%,rgba(216,27,106,.22),tran
 .badge, .badge .bhead b,.badge .bname b,.badge .btags span{color:#12070c!important}
 /* toolkit: open lists, no boxes */
 #services .glass,#services [class*="tcol"],#services .tgrp{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+
+/* modern surfaces */
+.glass:not(.hchip):not(.tgrp):not(.csin):not(.g){background:linear-gradient(180deg,#190a12,#12070c)!important;border:1px solid rgba(253,242,245,.08)!important;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -40px rgba(0,0,0,.95)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.glass:not(.hchip):not(.tgrp):not(.csin):not(.g):hover{border-color:rgba(255,61,139,.25)!important}
+.bglow{position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;padding:1px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,61,139,.95),rgba(255,199,217,.35) 35%,transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.bglow::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,61,139,.10),transparent 60%)}
+:hover>.bglow{opacity:1}
+/* Creator House accent tile */
+.glass.crs.wide:not(.hchip):not(.tgrp):not(.csin):not(.g){background:linear-gradient(135deg,#ff3d8b,#d81b6a)!important;border-color:transparent!important;box-shadow:0 30px 60px -30px rgba(255,61,139,.6)!important}
+.crs.wide b{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+.crs.wide span{color:rgba(255,255,255,.9)!important}
+.crs:not(.big) b{font-size:clamp(38px,3.6vw,56px)!important}
 </style>
 </head>
 <body>
@@ -1986,5 +1998,13 @@ const eb=[...document.querySelectorAll('.eyebrow')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=[...e.target.childNodes].reverse().find(x=>x.nodeType===3&&x.textContent.trim());if(!n)return;const fin=n.textContent;let f=0;const tot=fin.length;const t=setInterval(()=>{f++;const k=Math.floor(f*tot/16);if(k>=tot){clearInterval(t);n.textContent=fin;return;}n.textContent=fin.split('').map((c,i)=>i<k||c===' '?c:CH[Math.floor(Math.random()*CH.length)]).join('');},28);setTimeout(()=>{clearInterval(t);n.textContent=fin;},900);}),{threshold:.6});
 eb.forEach(e=>io.observe(e));
 })()</script>
+<script>(()=>{const fine=matchMedia('(pointer:fine)').matches,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* border glow follows cursor */
+if(fine&&!rm)document.querySelectorAll('.glass:not(.hchip):not(.tgrp):not(.csin):not(.g)').forEach(c=>{if(getComputedStyle(c).position==='static')c.style.position='relative';const g=document.createElement('i');g.className='bglow';g.setAttribute('aria-hidden','true');c.appendChild(g);c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
+/* count up */
+if(rm)return;const T=[...document.querySelectorAll('.crs b,.bfres b,.ins b,.tstats b')].filter(b=>!b.dataset.n&&/^[\d,.]+[KMx%+]*$/.test(b.textContent.trim()));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,fin=b.textContent.trim(),m=fin.match(/^([\d,.]+)(.*)$/),num=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,com=m[1].includes(',');const t0=performance.now(),D=1300;
+ const f=t=>{const p=Math.min(1,(t-t0)/D),v=num*(1-Math.pow(1-p,3));let s=dec?v.toFixed(dec):Math.round(v).toString();if(com)s=Number(s).toLocaleString('en-US');b.textContent=s+m[2];if(p<1)requestAnimationFrame(f);else b.textContent=fin;};requestAnimationFrame(f);setTimeout(()=>b.textContent=fin,2000);}),{threshold:.5});
+T.forEach(b=>io.observe(b));})()</script>
 </body>
 </html>
