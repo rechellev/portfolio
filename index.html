@@ -1444,6 +1444,17 @@ body{background:radial-gradient(1100px 760px at 85% 8%,rgba(216,27,106,.22),tran
 .pk::after{content:"";position:absolute;right:-24px;bottom:-40px;width:150px;aspect-ratio:456/435;background:#fff;opacity:.14;-webkit-mask:var(--fm) center/contain no-repeat;mask:var(--fm) center/contain no-repeat;transform:rotate(-18deg);pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);display:block!important}
 .pk:hover::after{transform:rotate(12deg) scale(1.06)}
 .pk>*{position:relative;z-index:1}
+
+/* hero entrance + shimmer */
+.hero h1 .row .grad{background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),linear-gradient(180deg,#fff 10%,var(--petal) 60%,var(--rasp) 115%)!important;background-size:260% 100%,100% 100%!important;background-position:160% 0,0 0!important;background-repeat:no-repeat!important;-webkit-background-clip:text!important;background-clip:text!important;animation:rise 1.2s cubic-bezier(.2,.9,.1,1) 1.75s both,hshim 1.8s cubic-bezier(.4,0,.2,1) 3.1s 1 both!important}
+.hero h1 .row:nth-child(2) .grad{animation-delay:1.88s,3.35s!important}
+@keyframes hshim{from{background-position:160% 0,0 0}to{background-position:-60% 0,0 0}}
+/* About highlight sweep */
+.a3w.hl{background-image:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%),linear-gradient(90deg,var(--petal),var(--hot))!important;background-size:300% 100%,100% 100%!important;background-repeat:no-repeat!important;-webkit-background-clip:text!important;background-clip:text!important;animation:hlsweep 5.5s ease-in-out infinite}
+@keyframes hlsweep{0%,55%{background-position:160% 0,0 0}100%{background-position:-60% 0,0 0}}
+/* contact spotlight */
+#contact h2 .grad{background-image:radial-gradient(220px circle at var(--cx,-999px) var(--cy,-999px),#ff3d8b,#ff7fb0 40%,transparent 70%),linear-gradient(180deg,#fff 10%,var(--petal) 60%,var(--rasp) 115%)!important;-webkit-background-clip:text!important;background-clip:text!important;background-attachment:scroll}
+@media(prefers-reduced-motion:reduce){.hero h1 .row .grad{animation:none!important;background-position:-60% 0,0 0!important}.a3w.hl{animation:none}}
 </style>
 </head>
 <body>
@@ -2052,5 +2063,8 @@ if(rm)return;const T=[...document.querySelectorAll('.crs b,.bfres b,.ins b,.tsta
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,fin=b.textContent.trim(),m=fin.match(/^([\d,.]+)(.*)$/),num=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,com=m[1].includes(',');const t0=performance.now(),D=1300;
  const f=t=>{const p=Math.min(1,(t-t0)/D),v=num*(1-Math.pow(1-p,3));let s=dec?v.toFixed(dec):Math.round(v).toString();if(com)s=Number(s).toLocaleString('en-US');b.textContent=s+m[2];if(p<1)requestAnimationFrame(f);else b.textContent=fin;};requestAnimationFrame(f);setTimeout(()=>b.textContent=fin,2000);}),{threshold:.5});
 T.forEach(b=>io.observe(b));})()</script>
+<script>(()=>{const h=document.querySelector('#contact h2');if(!h||!matchMedia('(pointer:fine)').matches)return;const gs=[...h.querySelectorAll('.grad')];
+h.closest('section').addEventListener('pointermove',e=>{gs.forEach(g=>{const r=g.getBoundingClientRect();g.style.setProperty('--cx',(e.clientX-r.left)+'px');g.style.setProperty('--cy',(e.clientY-r.top)+'px');});});
+h.closest('section').addEventListener('pointerleave',()=>gs.forEach(g=>{g.style.setProperty('--cx','-999px');g.style.setProperty('--cy','-999px');}));})()</script>
 </body>
 </html>
