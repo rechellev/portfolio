@@ -1455,6 +1455,15 @@ body{background:radial-gradient(1100px 760px at 85% 8%,rgba(216,27,106,.22),tran
 /* contact spotlight */
 #contact h2 .grad{background-image:radial-gradient(220px circle at var(--cx,-999px) var(--cy,-999px),#ff3d8b,#ff7fb0 40%,transparent 70%),linear-gradient(180deg,#fff 10%,var(--petal) 60%,var(--rasp) 115%)!important;-webkit-background-clip:text!important;background-clip:text!important;background-attachment:scroll}
 @media(prefers-reduced-motion:reduce){.hero h1 .row .grad{animation:none!important;background-position:-60% 0,0 0!important}.a3w.hl{animation:none}}
+
+/* brighter cursor glow */
+.spot{width:720px!important;height:720px!important;margin:-360px 0 0 -360px!important;background:radial-gradient(closest-side,rgba(255,61,139,.28),rgba(216,27,106,.12) 50%,transparent)!important;mix-blend-mode:screen}
+/* pink spotlight on all headlines */
+h2.grad.spt,.spt{background-image:radial-gradient(240px circle at var(--cx,-999px) var(--cy,-999px),#ff3d8b,#ff7fb0 40%,transparent 70%),linear-gradient(180deg,#fff 10%,var(--petal) 60%,var(--rasp) 115%)!important;-webkit-background-clip:text!important;background-clip:text!important;background-repeat:no-repeat!important;background-size:100% 100%,100% 100%!important}
+.hero h1 .row .grad.spt{background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),radial-gradient(240px circle at var(--cx,-999px) var(--cy,-999px),#ff3d8b,#ff7fb0 40%,transparent 70%),linear-gradient(180deg,#fff 10%,var(--petal) 60%,var(--rasp) 115%)!important;background-size:260% 100%,100% 100%,100% 100%!important;background-position:-60% 0,0 0,0 0!important}
+@keyframes hshim{from{background-position:160% 0,0 0,0 0}to{background-position:-60% 0,0 0,0 0}}
+
+.spw.spt{background-image:radial-gradient(240px circle at var(--cx,-999px) var(--cy,-999px),#ff3d8b,#ff7fb0 40%,transparent 70%),linear-gradient(#fdf2f5,#fdf2f5)!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
 </style>
 </head>
 <body>
@@ -2063,8 +2072,13 @@ if(rm)return;const T=[...document.querySelectorAll('.crs b,.bfres b,.ins b,.tsta
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,fin=b.textContent.trim(),m=fin.match(/^([\d,.]+)(.*)$/),num=parseFloat(m[1].replace(/,/g,'')),dec=(m[1].split('.')[1]||'').length,com=m[1].includes(',');const t0=performance.now(),D=1300;
  const f=t=>{const p=Math.min(1,(t-t0)/D),v=num*(1-Math.pow(1-p,3));let s=dec?v.toFixed(dec):Math.round(v).toString();if(com)s=Number(s).toLocaleString('en-US');b.textContent=s+m[2];if(p<1)requestAnimationFrame(f);else b.textContent=fin;};requestAnimationFrame(f);setTimeout(()=>b.textContent=fin,2000);}),{threshold:.5});
 T.forEach(b=>io.observe(b));})()</script>
-<script>(()=>{const h=document.querySelector('#contact h2');if(!h||!matchMedia('(pointer:fine)').matches)return;const gs=[...h.querySelectorAll('.grad')];
-h.closest('section').addEventListener('pointermove',e=>{gs.forEach(g=>{const r=g.getBoundingClientRect();g.style.setProperty('--cx',(e.clientX-r.left)+'px');g.style.setProperty('--cy',(e.clientY-r.top)+'px');});});
-h.closest('section').addEventListener('pointerleave',()=>gs.forEach(g=>{g.style.setProperty('--cx','-999px');g.style.setProperty('--cy','-999px');}));})()</script>
+<script>(()=>{if(!matchMedia('(pointer:fine)').matches)return;
+const big=()=>[...document.querySelectorAll('h2:not(.grad),h3')].filter(e=>!e.querySelector('.grad')&&!e.closest('.badge,.wt,.bfl,.g,.ctk')&&parseFloat(getComputedStyle(e).fontSize)>=26);const H=()=>[...document.querySelectorAll('h2.grad,.hero h1 .grad,#contact h2 .grad')].concat(big());let els=H();const tag=()=>els.forEach(e=>{e.classList.add('spt');if(!e.classList.contains('grad')&&!e.matches('.grad *'))e.classList.add('spw');});tag();
+let mx=-9999,my=-9999,raf=0;const upd=()=>{raf=0;const vh=innerHeight;els.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;e.style.setProperty('--cx',(mx-r.left)+'px');e.style.setProperty('--cy',(my-r.top)+'px');});};
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
+document.addEventListener('pointerleave',()=>{mx=my=-9999;upd();});
+new MutationObserver(()=>{const n=H();if(n.length!==els.length){els=n;tag();}}).observe(document.body,{childList:true,subtree:true});
+})()</script>
 </body>
 </html>
