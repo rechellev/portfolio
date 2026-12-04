@@ -1403,6 +1403,9 @@ body{background:radial-gradient(1100px 760px at 85% 8%,rgba(216,27,106,.22),tran
 /* toggles */
 .bfmore summary,.ddmore summary{border:1px solid rgba(253,242,245,.1);border-radius:999px;padding:14px 14px 14px 26px!important;margin-top:18px;background:#160910;transition:border-color .3s,background .3s}
 .bfmore{border-top:0!important}
+.ddmore{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.ddmore summary{margin-top:0!important}
+.ddmore .dd{margin:14px 0 0!important}
 .bfmore summary:hover,.ddmore summary:hover{border-color:rgba(255,61,139,.45);background:#1d0b14}
 .bfmore summary span{flex:1}
 .bfmore summary i,.ddmore summary i{width:40px!important;height:40px!important;flex:none;border-radius:50%;display:grid!important;place-items:center;font:400 22px/1 Inter!important;font-style:normal;color:#fff;background:linear-gradient(135deg,#ff3d8b,#d81b6a)!important;box-shadow:0 8px 20px -8px rgba(255,61,139,.8);transition:transform .45s cubic-bezier(.2,1.2,.4,1)!important}
@@ -1751,8 +1754,8 @@ body *:not(#nav):not(#nav *):not(.hchip):not(.wtcall){-webkit-backdrop-filter:no
   </div>
 </section>
 
-<div class="lb" id="lb" hidden><button class="lbx" id="lbx" aria-label="Close">×</button><button class="lbn lbp" id="lbp" aria-label="Previous">←</button><div class="lbin"><img id="lbimg" alt=""></div><button class="lbn lbnx" id="lbnx" aria-label="Next">→</button><span class="lbc" id="lbc"></span></div>
-<div class="cs" id="cs" hidden role="dialog" aria-modal="true" aria-labelledby="csTitle"><div class="csin glass"><button class="lbx" id="csx" aria-label="Close case study">×</button><div id="csbody"></div></div></div>
+<div class="lb" id="lb" hidden data-lenis-prevent><button class="lbx" id="lbx" aria-label="Close">×</button><button class="lbn lbp" id="lbp" aria-label="Previous">←</button><div class="lbin"><img id="lbimg" alt=""></div><button class="lbn lbnx" id="lbnx" aria-label="Next">→</button><span class="lbc" id="lbc"></span></div>
+<div class="cs" id="cs" hidden data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="csTitle"><div class="csin glass"><button class="lbx" id="csx" aria-label="Close case study">×</button><div id="csbody"></div></div></div>
 
 <footer><span>Rechelle Valere. Events, brand + marketing.</span><span>Bay Area, California</span></footer>
 
@@ -1976,7 +1979,7 @@ if(fine&&!rm)gal.querySelectorAll('.card').forEach(c=>{const inn=c.querySelector
 const work=document.getElementById('work'),prog=document.getElementById('prog');
 let lenis=null;
 const pad=()=>parseFloat(getComputedStyle(gal).paddingLeft)||16;
-if(!rm&&window.Lenis){try{lenis=new Lenis({lerp:.09});}catch(e){lenis=null;}}
+if(!rm&&window.Lenis){try{lenis=new Lenis({lerp:.09,prevent:n=>!!(n.closest&&n.closest('.cs,.lb'))});}catch(e){lenis=null;}}
 const canPin=false;
 if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);}
 if(lenis){if(window.gsap){lenis.on('scroll',()=>window.ScrollTrigger&&ScrollTrigger.update());gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf);};requestAnimationFrame(raf);}}
