@@ -1527,6 +1527,28 @@ body *:not(#nav):not(#nav *):not(.hchip):not(.wtcall){-webkit-backdrop-filter:no
 .crs.wide:not(#_) span{color:var(--mut)!important}
 .ctot:not(#_),.bfres:not(#_){gap:10px 28px!important}
 .ctot>div:not(#_) b{font-size:clamp(44px,5vw,76px)!important}
+/* v2 hero: one big statement over the footage */
+.hero:not(#_){align-items:end;padding-bottom:clamp(56px,10vh,110px);min-height:100svh}
+.hero .name:not(#_){font-size:clamp(54px,7.6vw,146px);line-height:.86;letter-spacing:-.06em;font-weight:800;max-width:none}
+.hero .hgrid>div{max-width:none}
+.hero .lede:not(#_){max-width:46ch;font-size:clamp(17px,1.35vw,21px)}
+.hshade:not(#_){background:linear-gradient(180deg,rgba(14,6,9,.15),rgba(14,6,9,.25) 35%,rgba(14,6,9,.78) 72%,var(--bg))!important}
+.hchip:not(#_){display:none!important}
+.hero .name:not(#_){display:inline-block}
+.v2hh{left:100%;right:auto;top:auto;bottom:.35em;margin-left:-1.6em;transform:rotate(-6deg);font-size:clamp(22px,2.2vw,34px);flex-direction:column;align-items:flex-start;white-space:nowrap}
+.v2hh svg{transform:none;margin-top:14px}
+@media(max-width:900px){.hero .name:not(#_){font-size:clamp(44px,12vw,80px)}}
+/* v2 social: growth as typography, no bars or panels */
+.g:not(#_),.ins:not(#_){background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
+.g:not(#_){border-top:1px solid var(--line)!important;padding:22px 0 0!important}
+.g:not(#_)::before,.g:not(#_)::after,.ins:not(#_)::before,.ins:not(#_)::after,.g .shine,.ins .shine{display:none!important}
+.g .trk{display:none!important}
+.g .fig2 b{font-size:clamp(72px,8vw,132px)!important;line-height:.85!important;letter-spacing:-.065em!important}
+.v2ab{margin:10px 0 18px;font:700 clamp(18px,1.6vw,24px)/1.1 "Inter Tight";letter-spacing:-.02em}
+.g .gx{border-top:0!important}
+.ins:not(#_){padding:clamp(28px,3vw,44px) 0 0!important;border-top:1px solid var(--line)!important;margin-top:clamp(28px,3vw,44px)}
+.ins .istats>div{background:none!important;border:0!important;padding:0!important}
+.ins .istats b{font-size:clamp(40px,4.4vw,68px)!important;letter-spacing:-.05em}
 /* =================== end v2 =================== */
 </style>
 </head>
@@ -1558,8 +1580,8 @@ body *:not(#nav):not(#nav *):not(.hchip):not(.wtcall){-webkit-backdrop-filter:no
   <div class="wrap hgrid">
     <div>
       <span class="eyebrow"><i></i>Event producer + brand marketer, Bay Area</span>
-      <h1 class="name" aria-label="I produce experiences that sell out rooms."><span class="row"><span class="grad">I produce experiences</span></span><span class="row"><span class="grad">that sell out rooms.</span></span></h1>
-      <p class="lede">From 2,000+ person festivals to intimate creator dinners, I run the experience, the creators and the campaign behind it, with partners like <b>Hennessy, Rivian and Red Bull.</b></p>
+      <h1 class="name" aria-label="I produce experiences that sell out rooms."><span class="row"><span class="grad">I produce experiences</span></span><span class="row"><span class="grad">that sell out rooms.</span></span><span class="v2hand v2hh" aria-hidden="true"><svg width="70" height="30"><path d="M64 4 C 48 20, 28 26, 6 22 M 16 16 L 6 22 L 16 28"/></svg>20+ times, and counting</span></h1>
+      <p class="lede">I run the experience, the creators and the campaign behind it, for brands like <b>Hennessy, Rivian and Red Bull.</b></p>
       <div class="ctas"><a class="btn hot" href="#room">See the work <span aria-hidden="true">↓</span></a><a class="btn" href="Rechelle_Valere_Resume.pdf" target="_blank" rel="noopener">View my résumé <span aria-hidden="true">↗</span></a></div>
     </div>
     </div>
@@ -1658,7 +1680,7 @@ body *:not(#nav):not(#nav *):not(.hchip):not(.wtcall){-webkit-backdrop-filter:no
     <div class="head rv"><div><span class="eyebrow"><i></i>Campaigns that sell tickets</span><h2 class="grad v2hw" style="margin-top:14px">Marketing<span class="v2hand v2hr" aria-hidden="true">every flyer here launched a ticketed event</span></h2></div><p>Every flyer here launched a ticketed event.</p></div>
     <div class="ctot rv"><div><b class="grad" data-n="10000" data-f="kp">10K+</b><span>RSVPs in 2026, before same-day door sales</span></div><div class="pk"><b class="grad">108%</b><span>fill rate at The Blend LA; most Blend dates over 100%</span></div><div><b class="grad">100%</b><span>of capacity at the Yacht Party, Gala, Endless Summer, Brunch &amp; Build and Make Em Dance</span></div></div>
 <div class="tahoe glass rv" id="tahoe" data-list="shots/camp/tahoe26_rivian.jpg,shots/camp/tahoe26_riv1.jpg,shots/camp/tahoe26_riv2.jpg,shots/camp/tahoe26_hunny.jpg,shots/camp/tahoe26_itin.jpg,shots/camp/tahoe26_square.jpg,shots/camp/tahoe26_gldn.jpg,shots/camp/tahoe26_signup.jpg,shots/camp/tahoe26_panels.jpg,shots/camp/tahoe_lineup.jpg,shots/fly/tahoe.jpg,shots/camp/tahoe26_night1.jpg,shots/camp/tahoe26_night2.jpg">
-      <div class="tahtop"><div><span class="eyebrow"><i></i>Featured campaign, with Red Bull and Rivian</span><h3 class="v2hw">OTT Tahoe Ski Weekend<span class="v2hand" aria-hidden="true">5x. same trip.<svg width="70" height="30"><path d="M4 4 C 20 20, 40 26, 64 22 M 54 16 L 64 22 L 54 28"/></svg></span></h3><p>Before I joined, the Tahoe trip drew fewer than 60 people. I rebuilt it as a full weekend with a partner behind every day, set in a Pixar-style 3D world. In 2026 it brought 300+ people to South Lake Tahoe, and local news named it the best thing to do in Tahoe that weekend.</p></div><button class="btn csbtn" data-cs="tahoe">Read the case study</button></div>
+      <div class="tahtop"><div><span class="eyebrow"><i></i>Featured campaign, with Red Bull and Rivian</span><h3 class="v2hw">OTT Tahoe Ski Weekend<span class="v2hand" aria-hidden="true">5x. same trip.<svg width="70" height="30"><path d="M4 4 C 20 20, 40 26, 64 22 M 54 16 L 64 22 L 54 28"/></svg></span></h3><p>I rebuilt it as a full weekend with a partner behind every day, set in a Pixar-style 3D world.</p></div><button class="btn csbtn" data-cs="tahoe">Read the case study</button></div>
       <button class="tpano" data-i="0" aria-label="Open the Tahoe 2026 campaign"><span class="tpin"><img src="shots/camp/tahoe26_pano.jpg" alt="Tahoe 2026 panoramic campaign banner" loading="lazy"><img src="shots/camp/tahoe26_pano.jpg" alt="" loading="lazy" aria-hidden="true"></span></button>
       <div class="tstats"><div><b class="grad">60 → 300+</b><span>attendees, 5x the trip before I joined</span></div><div><b class="grad">#1</b><span>thing to do in Tahoe that weekend, per local news</span></div><div><b class="grad">1,000</b><span>projected for 2027, with 700+ on the waitlist</span></div><div><b class="grad">125K+</b><span>views per 2027 post, before the campaign officially launched</span></div></div>
       <div class="tbot"><button class="riv" data-i="1" aria-label="Open the Rivian activation photos"><span class="rivims"><img src="shots/t/camp/tahoe26_riv1.jpg" alt="Rivian test drive activation in South Lake Tahoe" loading="lazy" class="on"><img src="shots/t/camp/tahoe26_riv2.jpg" alt="DJ set at the Rivian activation" loading="lazy"><img src="shots/t/camp/tahoe26_rivian.jpg" alt="Rivian truck in the Tahoe artwork" loading="lazy"></span><div><b>Built for Rivian</b><span>Rivian test drives and DJ sets powered by the vehicle ran all weekend in South Lake Tahoe, captured for content, and led to two vehicle sales. The truck lives inside the campaign artwork, and Rivian's team loved the Pixar-style graphics.</span></div></button><div class="tths"><button class="tth" data-i="11" aria-label="Open The crowd"><img src="shots/t/camp/tahoe26_night1.jpg" alt="" loading="lazy"><span>The crowd</span></button><button class="tth" data-i="12" aria-label="Open Après-ski night"><img src="shots/t/camp/tahoe26_night2.jpg" alt="" loading="lazy"><span>Après-ski night</span></button><button class="tth" data-i="3" aria-label="Open Headliner"><img src="shots/t/camp/tahoe26_hunny.jpg" alt="" loading="lazy"><span>Headliner</span></button><button class="tth" data-i="9" aria-label="Open 2027 lineup"><img src="shots/t/camp/tahoe_lineup.jpg" alt="" loading="lazy"><span>2027 lineup</span></button></div></div>
@@ -1842,7 +1864,7 @@ gal.innerHTML=P.map(p=>'<article class="card"><div class="inner glass"><div clas
 const grow=[{n:'OTT',w:'Instagram followers, since 2024',t:'in 1 year',a:4,b:20,lead:1,x:[['1M+','views in the last 30 days'],['249K','accounts reached'],['79%','of views from non-followers']]},{n:'510 Society',w:'Instagram followers, since March 2026',t:'in under 6 months',a:3.8,b:7.4,x:[['880K+','views in the last 90 days, up 10%'],['+17%','followers in the same 90 days'],['15K','average profile visits']]},{n:'Eko Kitchen',w:'Instagram followers, 2022',t:'in 6 months',a:3,b:6,x:[['3','audience segments mapped'],['1','food-first content system'],['New','logo system and palette']]}];
 const fk=v=>(Math.round(v*10)/10)+'K';
 const mult=g=>(Math.round(g.b/g.a*10)/10).toString()+'x';
-document.getElementById('grows').innerHTML=grow.map(g=>{const s=g.a/g.b*100;return '<div class="g glass'+(g.lead?' lead':'')+(rm?'':' wait')+'"><div class="gtop"><h3>'+g.n+'<span class="when">'+g.w+'</span></h3><div class="fig2"><b class="grad" data-m="'+(g.b/g.a)+'">'+mult(g)+'</b><span>'+g.t+'</span></div></div><div class="trk" role="img" aria-label="'+g.n+' grew from '+fk(g.a)+' to '+fk(g.b)+' followers '+g.t+'"><div class="end" style="--w:100%"><i></i><span class="lab le" data-to="'+g.b+'">'+fk(g.b)+'</span></div><div class="start" style="width:'+s+'%"></div><span class="lab ls" style="left:0">'+fk(g.a)+'</span></div><ul class="gx">'+g.x.map(x=>'<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')+'</ul></div>';}).join('');
+document.getElementById('grows').innerHTML=grow.map(g=>{const s=g.a/g.b*100;return '<div class="g glass'+(g.lead?' lead':'')+(rm?'':' wait')+'"><div class="gtop"><h3>'+g.n+'<span class="when">'+g.w+'</span></h3><div class="fig2"><b class="grad" data-m="'+(g.b/g.a)+'">'+mult(g)+'</b><span>'+g.t+'</span></div><p class="v2ab">'+fk(g.a)+' → '+fk(g.b)+' followers</p></div><div class="trk" role="img" aria-label="'+g.n+' grew from '+fk(g.a)+' to '+fk(g.b)+' followers '+g.t+'"><div class="end" style="--w:100%"><i></i><span class="lab le" data-to="'+g.b+'">'+fk(g.b)+'</span></div><div class="start" style="width:'+s+'%"></div><span class="lab ls" style="left:0">'+fk(g.a)+'</span></div><ul class="gx">'+g.x.map(x=>'<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')+'</ul></div>';}).join('');
 const gio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;gio.unobserve(e.target);const el=e.target;el.classList.add('go');const lab=el.querySelector('.le'),m=el.querySelector('[data-m]');const to=+lab.dataset.to,mm=+m.dataset.m,t0=performance.now()+250+parseFloat(getComputedStyle(el).getPropertyValue('--d')||0)*1000;const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1800));const q=1-Math.pow(1-p,3);lab.textContent=fk(to*q);m.textContent=(Math.round((1+(mm-1)*q)*10)/10)+'x';if(p<1)requestAnimationFrame(step);else{lab.textContent=fk(to);m.textContent=(Math.round(mm*10)/10)+'x';}};requestAnimationFrame(step);}),{threshold:.45});
 if(!rm)document.querySelectorAll('.g.wait').forEach((el,i)=>{el.style.setProperty('--d',i*.18+'s');gio.observe(el);});
 
