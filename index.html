@@ -14,7 +14,7 @@
 <link rel="artifact-thumbnail" href="og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a designer's studio site at night, glossy, dimensional, confident
    IDEA a lit stage: her raspberry hibiscus glowing in the dark, every project a lit object on glass
@@ -1481,6 +1481,66 @@ body *:not(#nav):not(#nav *):not(.hchip):not(.wtcall){-webkit-backdrop-filter:no
 .a3w.hl{animation-iteration-count:2!important}
 .bglow{opacity:1!important;animation:bgin .3s ease both}
 @keyframes bgin{from{opacity:0}to{opacity:1}}
+
+/* ===================== v2 redesign (remove this block + v2 HTML/JS to revert) ===================== */
+.v2sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* crowd */
+.v2crowd{position:relative;height:520vh}
+.v2stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#v2dots{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+.v2ov{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none;text-align:center}
+.v2big{font:900 clamp(110px,27vw,460px)/.8 "Inter Tight";letter-spacing:-.075em;font-variant-numeric:tabular-nums;color:rgba(255,61,139,.07);-webkit-text-stroke:2px rgba(255,199,217,.55);transition:opacity .5s}
+.v2cap{position:absolute;z-index:3;left:0;right:0;bottom:clamp(36px,9vh,90px);display:grid;justify-items:center;gap:8px;padding:0 6vw;text-align:center}
+.v2cap::before{content:"";position:absolute;inset:-60px -10vw -40px;z-index:-1;background:radial-gradient(60% 70% at 50% 70%,rgba(14,6,9,.92),transparent)}
+.v2cap b{font:800 clamp(22px,2.6vw,38px)/1.05 "Inter Tight";letter-spacing:-.03em;text-transform:uppercase}
+.v2cap span{color:var(--mut);max-width:44ch;font-size:clamp(15px,1.25vw,18px)}
+.v2cap>*{transition:opacity .45s,transform .45s}.v2cap.swap>*{opacity:0;transform:translateY(10px)}
+.v2lbl{position:absolute;z-index:3;top:clamp(96px,13vh,130px);left:0;right:0;text-align:center;font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--petal)}
+.v2steps{position:absolute;z-index:3;right:clamp(16px,2.4vw,36px);top:50%;translate:0 -50%;display:grid;gap:10px}
+.v2steps i{display:block;width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .4s,transform .4s}
+.v2steps i.on{background:var(--hot);transform:scale(1.5)}
+/* ink: the page opens into the client's brand, then closes back */
+.v2ink{position:relative;height:340vh;--c:1}
+.v2ink .v2stage{display:grid;place-items:center}
+.v2inkin{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:clamp(18px,3vh,34px);padding:0 4vw;background:#efe4d0;color:#5a3a26;clip-path:inset(calc(var(--c)*14%) calc(var(--c)*8%) round calc(var(--c)*48px))}
+.v2inkin{padding-top:64px}
+.v2ink h2:not(#_){color:#5a3a26!important;-webkit-text-fill-color:#5a3a26!important;background:none!important;opacity:1!important;transform:none!important}
+.v2ink h2 em:not(#_){color:#b98a4f!important;-webkit-text-fill-color:#b98a4f!important}
+body.v2sand .spot{opacity:0!important;transition:opacity .4s}body.v2sand .cur{background:#5a3a26!important;box-shadow:none!important}
+.v2ink h2{margin:0;text-align:center;font:900 clamp(44px,7.4vw,124px)/.86 "Inter Tight";letter-spacing:-.06em;text-transform:uppercase;color:#5a3a26;background:none;-webkit-text-fill-color:currentColor}
+.v2ink h2 em{font-style:normal;color:#b98a4f}
+.v2paper{position:relative;width:min(90vw,980px);aspect-ratio:1168/436;border-radius:22px;cursor:crosshair;touch-action:pan-y}
+#v2sk{width:100%;height:100%;display:block;border-radius:22px;box-shadow:0 40px 80px -30px rgba(90,58,38,.45),0 0 0 1px rgba(90,58,38,.12)}
+.v2note,.v2hand{font:600 clamp(20px,2vw,30px)/1 Caveat,cursive;color:#a0522d;white-space:nowrap;pointer-events:none}
+.v2note{position:absolute;opacity:0;transition:opacity .6s,transform .6s;transform:translateY(8px) rotate(-3deg)}
+.v2note svg,.v2hand svg{display:block;overflow:visible}
+.v2note path,.v2hand path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.v2note path{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1s .2s}
+.v2note.on{opacity:1;transform:rotate(-3deg)}.v2note.on path{stroke-dashoffset:0}
+.v2n1{left:1%;bottom:-19%}.v2n2{right:2%;bottom:-20%;transform:translateY(8px) rotate(3deg)}.v2n2.on{transform:rotate(3deg)}
+.v2hint{font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;opacity:.65;transition:opacity .5s}
+.v2sw{display:flex;gap:clamp(10px,1.6vw,22px);flex-wrap:wrap;justify-content:center}
+.v2sw div{display:grid;justify-items:center;gap:8px;opacity:0;transform:translateY(24px) scale(.8);transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.v2sw i{display:block;width:clamp(54px,6vw,84px);aspect-ratio:1;border-radius:50%;box-shadow:0 14px 30px -12px rgba(90,58,38,.6),inset 0 0 0 4px rgba(255,255,255,.7)}
+.v2sw span{font:600 12px Inter;letter-spacing:.04em}
+.v2sw.on div{opacity:1;transform:none}.v2sw.on div:nth-child(2){transition-delay:.08s}.v2sw.on div:nth-child(3){transition-delay:.16s}.v2sw.on div:nth-child(4){transition-delay:.24s}
+@media(max-width:700px){.v2note{display:none}}
+/* handwritten notes on the page (stand-in font until Rechelle's own handwriting is scanned) */
+.v2hw{position:relative}
+.v2hand{position:absolute;left:calc(100% + 18px);top:-.2em;color:var(--petal);transform:rotate(-4deg);font-size:clamp(22px,2vw,30px);letter-spacing:0;-webkit-text-fill-color:var(--petal);display:flex;align-items:flex-start;gap:4px}
+.v2hand svg{transform:scaleX(-1);margin-top:12px}
+.v2hr{top:auto;bottom:.15em;font-size:clamp(20px,1.7vw,26px);white-space:normal;width:14ch;line-height:1.05}
+@media(max-width:900px){.v2hand{display:none}}
+/* less dashboard: stat cards become typography on a rule, no boxes */
+.crs:not(.big):not(#_),.bfres div:not(#_),.ctot>div:not(#_){background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:16px 0 0!important;min-height:0!important}
+.crs:not(.big):not(#_)::before,.crs:not(.big):not(#_)::after,.ctot>div:not(#_)::after,.ctot>div:not(#_)::before,.bfres div:not(#_)::before,.bfres div:not(#_)::after{display:none!important}
+.crs:not(.big):not(#_) .shine,.ctot>div:not(#_) .shine,.bfres div:not(#_) .shine{display:none!important}
+.crs.pk:not(#_) b,.ctot>div.pk:not(#_) b,.bfres div.pk:not(#_) b,.crs.wide:not(#_) b{background:none!important;-webkit-text-fill-color:var(--hot)!important;color:var(--hot)!important}
+.crs.wide:not(#_) span{color:var(--mut)!important}
+.ctot:not(#_),.bfres:not(#_){gap:10px 28px!important}
+.ctot>div:not(#_) b{font-size:clamp(44px,5vw,76px)!important}
+@media(prefers-reduced-motion:reduce){.v2crowd{height:auto}.v2crowd .v2stage{position:relative;height:100svh}.v2ink{height:auto}.v2ink .v2stage{position:relative;height:100svh}.v2ink{--c:0!important}}
+/* =================== end v2 =================== */
 </style>
 </head>
 <body>
@@ -1519,12 +1579,15 @@ body *:not(#nav):not(#nav *):not(.hchip):not(.wtcall){-webkit-backdrop-filter:no
   <div class="hchip glass" aria-hidden="true"><i></i>Now playing: BlendFest 2026, 2,000+ attendees</div>
 </header>
 
-<section class="strip" aria-label="Results">
-  <div class="wrap sgrid4">
-    <div class="sx glass"><b data-n="5" data-f="x">5x</b><span>OTT's Instagram in one year, 4K to 20K</span></div>
-    <div class="sx glass"><b data-n="2000000" data-f="m">2M+</b><span>views in OTT's peak months on Instagram</span></div>
-    <div class="sx glass pk"><b data-n="20" data-f="i+">20+</b><span>sold-out events across the brands I've worked with</span></div>
-    <div class="sx glass"><b data-n="10" data-f="i+">10+</b><span>combined years in brand, marketing and events</span></div>
+<!-- v2: crowd scene (replaces results strip) -->
+<section class="v2crowd" id="crowd" aria-label="Results: from 60 guests to 2,000">
+  <div class="v2stage">
+    <canvas id="v2dots" aria-hidden="true"></canvas>
+    <div class="v2lbl" id="v2lbl">OTT Tahoe Ski Weekend</div>
+    <div class="v2ov" aria-hidden="true"><div class="v2big" id="v2big">60</div></div>
+    <div class="v2cap" id="v2cap"><b id="v2capB">people.</b><span id="v2capS">That’s who came on the trip before I joined.</span></div>
+    <div class="v2steps" id="v2steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="v2sr">OTT Tahoe Ski Weekend grew from under 60 guests to 300+, with 1,000 projected for 2027. BlendFest sold out with 2,000+ guests.</p>
   </div>
 </section>
 
@@ -1609,10 +1672,10 @@ body *:not(#nav):not(#nav *):not(.hchip):not(.wtcall){-webkit-backdrop-filter:no
 
 <section class="band" id="flyers">
   <div class="wrap">
-    <div class="head rv"><div><span class="eyebrow"><i></i>Campaigns that sell tickets</span><h2 class="grad" style="margin-top:14px">Marketing</h2></div><p>Every flyer here launched a ticketed event.</p></div>
+    <div class="head rv"><div><span class="eyebrow"><i></i>Campaigns that sell tickets</span><h2 class="grad v2hw" style="margin-top:14px">Marketing<span class="v2hand v2hr" aria-hidden="true">every flyer here launched a ticketed event</span></h2></div><p>Every flyer here launched a ticketed event.</p></div>
     <div class="ctot rv"><div><b class="grad" data-n="10000" data-f="kp">10K+</b><span>RSVPs in 2026, before same-day door sales</span></div><div class="pk"><b class="grad">108%</b><span>fill rate at The Blend LA; most Blend dates over 100%</span></div><div><b class="grad">100%</b><span>of capacity at the Yacht Party, Gala, Endless Summer, Brunch &amp; Build and Make Em Dance</span></div></div>
 <div class="tahoe glass rv" id="tahoe" data-list="shots/camp/tahoe26_rivian.jpg,shots/camp/tahoe26_riv1.jpg,shots/camp/tahoe26_riv2.jpg,shots/camp/tahoe26_hunny.jpg,shots/camp/tahoe26_itin.jpg,shots/camp/tahoe26_square.jpg,shots/camp/tahoe26_gldn.jpg,shots/camp/tahoe26_signup.jpg,shots/camp/tahoe26_panels.jpg,shots/camp/tahoe_lineup.jpg,shots/fly/tahoe.jpg,shots/camp/tahoe26_night1.jpg,shots/camp/tahoe26_night2.jpg">
-      <div class="tahtop"><div><span class="eyebrow"><i></i>Featured campaign, with Red Bull and Rivian</span><h3>OTT Tahoe Ski Weekend</h3><p>Before I joined, the Tahoe trip drew fewer than 60 people. I rebuilt it as a full weekend with a partner behind every day, set in a Pixar-style 3D world. In 2026 it brought 300+ people to South Lake Tahoe, and local news named it the best thing to do in Tahoe that weekend.</p></div><button class="btn csbtn" data-cs="tahoe">Read the case study</button></div>
+      <div class="tahtop"><div><span class="eyebrow"><i></i>Featured campaign, with Red Bull and Rivian</span><h3 class="v2hw">OTT Tahoe Ski Weekend<span class="v2hand" aria-hidden="true">5x. same trip.<svg width="70" height="30"><path d="M4 4 C 20 20, 40 26, 64 22 M 54 16 L 64 22 L 54 28"/></svg></span></h3><p>Before I joined, the Tahoe trip drew fewer than 60 people. I rebuilt it as a full weekend with a partner behind every day, set in a Pixar-style 3D world. In 2026 it brought 300+ people to South Lake Tahoe, and local news named it the best thing to do in Tahoe that weekend.</p></div><button class="btn csbtn" data-cs="tahoe">Read the case study</button></div>
       <button class="tpano" data-i="0" aria-label="Open the Tahoe 2026 campaign"><span class="tpin"><img src="shots/camp/tahoe26_pano.jpg" alt="Tahoe 2026 panoramic campaign banner" loading="lazy"><img src="shots/camp/tahoe26_pano.jpg" alt="" loading="lazy" aria-hidden="true"></span></button>
       <div class="tstats"><div><b class="grad">60 → 300+</b><span>attendees, 5x the trip before I joined</span></div><div><b class="grad">#1</b><span>thing to do in Tahoe that weekend, per local news</span></div><div><b class="grad">1,000</b><span>projected for 2027, with 700+ on the waitlist</span></div><div><b class="grad">125K+</b><span>views per 2027 post, before the campaign officially launched</span></div></div>
       <div class="tbot"><button class="riv" data-i="1" aria-label="Open the Rivian activation photos"><span class="rivims"><img src="shots/t/camp/tahoe26_riv1.jpg" alt="Rivian test drive activation in South Lake Tahoe" loading="lazy" class="on"><img src="shots/t/camp/tahoe26_riv2.jpg" alt="DJ set at the Rivian activation" loading="lazy"><img src="shots/t/camp/tahoe26_rivian.jpg" alt="Rivian truck in the Tahoe artwork" loading="lazy"></span><div><b>Built for Rivian</b><span>Rivian test drives and DJ sets powered by the vehicle ran all weekend in South Lake Tahoe, captured for content, and led to two vehicle sales. The truck lives inside the campaign artwork, and Rivian's team loved the Pixar-style graphics.</span></div></button><div class="tths"><button class="tth" data-i="11" aria-label="Open The crowd"><img src="shots/t/camp/tahoe26_night1.jpg" alt="" loading="lazy"><span>The crowd</span></button><button class="tth" data-i="12" aria-label="Open Après-ski night"><img src="shots/t/camp/tahoe26_night2.jpg" alt="" loading="lazy"><span>Après-ski night</span></button><button class="tth" data-i="3" aria-label="Open Headliner"><img src="shots/t/camp/tahoe26_hunny.jpg" alt="" loading="lazy"><span>Headliner</span></button><button class="tth" data-i="9" aria-label="Open 2027 lineup"><img src="shots/t/camp/tahoe_lineup.jpg" alt="" loading="lazy"><span>2027 lineup</span></button></div></div>
@@ -1683,9 +1746,25 @@ body *:not(#nav):not(#nav *):not(.hchip):not(.wtcall){-webkit-backdrop-filter:no
 </section>
 
 
-<section class="kband" aria-hidden="true">
-  <div class="krow k1"><span>Events</span><i></i><span class="o">Brand</span><i></i><span>Creators</span><i></i><span class="o">Marketing</span><i></i><span>Content</span><i></i><span class="o">Experiences</span><i></i><span>Events</span><i></i><span class="o">Brand</span><i></i><span>Creators</span><i></i><span class="o">Marketing</span><i></i><span>Content</span><i></i><span class="o">Experiences</span><i></i></div>
-  <div class="krow k2"><span class="o">Sold out</span><i></i><span>Hennessy</span><i></i><span class="o">Rivian</span><i></i><span>Red Bull</span><i></i><span class="o">Belvedere</span><i></i><span>Nectar</span><i></i><span class="o">Sold out</span><i></i><span>Hennessy</span><i></i><span class="o">Rivian</span><i></i><span>Red Bull</span><i></i><span class="o">Belvedere</span><i></i><span>Nectar</span><i></i></div>
+<!-- v2: pencil-first brand takeover (replaces word marquee) -->
+<section class="v2ink" id="ink" aria-label="Whipped Ori, from pencil sketch to finished brand">
+  <div class="v2stage" id="v2inkStage">
+    <div class="v2inkin">
+      <h2>Pencil <em>first.</em></h2>
+      <div class="v2paper" id="v2paper">
+        <canvas id="v2sk" width="1168" height="436" aria-label="Whipped Ori wordmark, inking from pencil sketch to finished brand"></canvas>
+        <div class="v2note v2n1" id="v2n1"><svg width="120" height="40" aria-hidden="true"><path d="M14 36 C 40 28, 70 18, 104 6 M 92 4 L 104 6 L 98 17"/></svg>drawn by hand first</div>
+        <div class="v2note v2n2" id="v2n2"><svg width="120" height="40" aria-hidden="true"><path d="M110 36 C 80 30, 50 20, 16 6 M 28 4 L 16 6 L 22 16"/></svg>colours pulled from the ingredients</div>
+      </div>
+      <div class="v2hint" id="v2hint">Move across the sketch to ink it</div>
+      <div class="v2sw" id="v2sw">
+        <div><i style="background:#e3d3b6"></i><span>Sand</span></div>
+        <div><i style="background:#c9a15a"></i><span>Golden honey</span></div>
+        <div><i style="background:#6f8a3c"></i><span>Leaf green</span></div>
+        <div><i style="background:#6b4630"></i><span>Cocoa brown</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="band" id="brand"><span class="hdeco" aria-hidden="true" style="left:-10vw;bottom:4%"></span>
@@ -2145,5 +2224,93 @@ addEventListener('scroll',()=>card.classList.remove('show'),{passive:true});
 
 
 
+
+<script>
+/* ===================== v2 redesign scripts ===================== */
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight),0,1);};
+const watch=(el,cb)=>{const io=new IntersectionObserver(e=>cb(e[0].isIntersecting),{rootMargin:'120px'});io.observe(el);};
+
+/* crowd */
+const sec=document.getElementById('v2crowd')||document.getElementById('crowd'),cv=document.getElementById('v2dots');
+if(sec&&cv){
+const cx=cv.getContext('2d'),big=document.getElementById('v2big'),cap=document.getElementById('v2cap'),capB=document.getElementById('v2capB'),capS=document.getElementById('v2capS'),lbl=document.getElementById('v2lbl'),steps=[...document.querySelectorAll('#v2steps i')];
+const GW=60,GH=40,N=GW*GH;
+const ST=[
+ [0,60,'OTT Tahoe Ski Weekend','people.','That’s who came on the trip before I joined.'],
+ [.2,300,'OTT Tahoe Ski Weekend','people. 5x.','After I rebuilt the campaign. Local news called it the #1 thing to do in Tahoe that weekend.'],
+ [.4,1000,'OTT Tahoe Ski Weekend, 2027','projected.','With 700+ already on the waitlist, before launch.'],
+ [.6,2000,'The Blend + BlendFest','sold out.','BlendFest, the festival I built the campaign system for.'],
+ [.8,N,'The Blend + BlendFest','this is the room.','2,000+ guests, sold out. Every dot is a pixel of the BlendFest stage.']];
+let W=0,H=0,DPR=1,sc=1,P=[],cols=null,mx=-9999,my=-9999,stage=-1,live=false;
+const img=new Image();img.src='shots/v2/bf_dots.png';
+img.onload=()=>{const c=document.createElement('canvas');c.width=GW;c.height=GH;const g=c.getContext('2d');g.drawImage(img,0,0);cols=g.getImageData(0,0,GW,GH).data;};
+for(let i=0;i<N;i++)P.push({x:0,y:0,vx:0,vy:0,born:0,ang:Math.random()*Math.PI*2});
+const size=()=>{DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;sc=Math.min(W,H)*.40/Math.sqrt(2000);};
+addEventListener('resize',size);size();
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-9999;});
+const fmt=n=>n>=N?'2,000+':Math.round(n).toLocaleString('en-US');
+const setStage=s=>{if(s===stage)return;stage=s;steps.forEach((el,i)=>el.classList.toggle('on',i===s));cap.classList.add('swap');setTimeout(()=>{capB.textContent=ST[s][3];capS.textContent=ST[s][4];lbl.textContent=ST[s][2];cap.classList.remove('swap');},250);};
+const frame=()=>{
+  if(!live)return;requestAnimationFrame(frame);
+  const p=prog(sec);let s=0;for(let i=0;i<ST.length;i++)if(p>=ST[i][0])s=i;setStage(s);
+  const a=ST[s],prev=s>0?ST[s-1][1]:a[1],t=s>0?ease(clamp((p-a[0])/.08,0,1)):1,last=s===ST.length-1;
+  const count=last?2000:prev+(a[1]-prev)*t,photo=last?ease(clamp((p-.8)/.12,0,1)):0;
+  big.textContent=fmt(last?N:count);big.style.opacity=String(1-photo*.92);
+  const vis=Math.round(count+(N-2000)*photo),cell=Math.min(W*.86/GW,H*.6/GH),ox=(W-cell*GW)/2,oy=H*.15;
+  cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+  for(let i=0;i<N;i++){const q=P[i];
+    if(i>=vis){q.born=0;continue;}
+    if(!q.born){q.born=1;const r=Math.max(W,H)*.75;q.x=W/2+Math.cos(q.ang)*r;q.y=H/2+Math.sin(q.ang)*r;}
+    const rr=sc*Math.sqrt(i+.5),th=i*2.39996323;let tx=W/2+Math.cos(th)*rr,ty=H*.47+Math.sin(th)*rr*.82;
+    const gx=i%GW,gy=(i/GW)|0;tx+=(ox+(gx+.5)*cell-tx)*photo;ty+=(oy+(gy+.5)*cell-ty)*photo;
+    const dx=q.x-mx,dy=q.y-my,d2=dx*dx+dy*dy;
+    if(d2<14400){const d=Math.sqrt(d2)||1,f=(1-d/120)*6;q.vx+=dx/d*f;q.vy+=dy/d*f;}
+    q.vx+=(tx-q.x)*.06;q.vy+=(ty-q.y)*.06;q.vx*=.78;q.vy*=.78;
+    if(RM){q.x=tx;q.y=ty;}else{q.x+=q.vx;q.y+=q.vy;}
+    let r=255,g=90,bl=160;
+    if(cols&&photo>0){const k=(gy*GW+gx)*4;r+=(cols[k]-r)*photo;g+=(cols[k+1]-g)*photo;bl+=(cols[k+2]-bl)*photo;}
+    const sz=3.4+(cell*.94-3.4)*photo;
+    cx.fillStyle='rgb('+(r|0)+','+(g|0)+','+(bl|0)+')';cx.beginPath();cx.arc(q.x,q.y,sz/2,0,6.2832);cx.fill();}
+};
+watch(sec,v=>{live=v;if(v){size();requestAnimationFrame(frame);}});
+}
+
+/* pencil first */
+const ink=document.getElementById('ink'),sk=document.getElementById('v2sk');
+if(ink&&sk){
+const g=sk.getContext('2d'),paper=document.getElementById('v2paper'),SW=sk.width,SH=sk.height;
+const sketch=new Image(),fin=new Image();sketch.src='shots/v2/ori_sketch.jpg';fin.src='shots/v2/ori_final.jpg';
+const mk=()=>{const e=document.createElement('canvas');e.width=SW;e.height=SH;return e;};
+const mCur=mk(),mAll=mk(),tmp=mk(),gc=mCur.getContext('2d'),ga=mAll.getContext('2d'),gt=tmp.getContext('2d');
+let lx=null,ly=null,live=false,touched=false;
+const dab=(x,y)=>{const R=95,gr=gc.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,'rgba(0,0,0,.9)');gr.addColorStop(1,'rgba(0,0,0,0)');gc.fillStyle=gr;gc.fillRect(x-R,y-R,R*2,R*2);};
+paper.addEventListener('pointermove',e=>{const r=sk.getBoundingClientRect(),x=(e.clientX-r.left)*SW/r.width,y=(e.clientY-r.top)*SH/r.height;
+  if(lx!==null){const d=Math.hypot(x-lx,y-ly),n=Math.ceil(d/18);for(let k=1;k<=n;k++)dab(lx+(x-lx)*k/n,ly+(y-ly)*k/n);}else dab(x,y);
+  lx=x;ly=y;if(!touched){touched=true;document.getElementById('v2hint').style.opacity='0';}});
+paper.addEventListener('pointerleave',()=>{lx=ly=null;});
+if(matchMedia('(pointer: coarse)').matches)document.getElementById('v2hint').textContent='Drag across the sketch to ink it';
+const n1=document.getElementById('v2n1'),n2=document.getElementById('v2n2'),sw=document.getElementById('v2sw');
+const frame=()=>{
+  if(!live)return;requestAnimationFrame(frame);
+  const p=prog(ink);
+  // open into the brand over the first 14%, close back over the last 12%
+  const c=RM?0:Math.max(1-ease(clamp(p/.14,0,1)),ease(clamp((p-.88)/.12,0,1)));ink.style.setProperty('--c',c.toFixed(3));document.body.classList.toggle('v2sand',c<.5);
+  if(!sketch.complete||!fin.complete)return;
+  const sweep=RM?(p>.35?1:0):ease(clamp((p-.3)/.38,0,1));
+  n1.classList.toggle('on',p>.18);n2.classList.toggle('on',p>.68);sw.classList.toggle('on',p>.7);
+  gc.globalCompositeOperation='destination-out';gc.fillStyle='rgba(0,0,0,.012)';gc.fillRect(0,0,SW,SH);gc.globalCompositeOperation='source-over';
+  ga.clearRect(0,0,SW,SH);ga.drawImage(mCur,0,0);
+  if(sweep>0){const edge=sweep*(SW+240)-120,gr=ga.createLinearGradient(edge-120,0,edge+120,0);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');ga.fillStyle=gr;ga.fillRect(0,0,Math.min(SW,edge+120),SH);}
+  gt.globalCompositeOperation='source-over';gt.clearRect(0,0,SW,SH);gt.drawImage(fin,0,0,SW,SH);gt.globalCompositeOperation='destination-in';gt.drawImage(mAll,0,0);
+  g.drawImage(sketch,0,0,SW,SH);g.drawImage(tmp,0,0);
+};
+watch(ink,v=>{live=v;if(v)requestAnimationFrame(frame);else document.body.classList.remove('v2sand');});
+}
+}
+</script>
 </body>
 </html>
